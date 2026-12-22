@@ -1,7 +1,7 @@
 {
   "name": "TikTok Pixel",
   "code": "tiktok_pixel",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Fossasoft",
   "link": "https://github.com/fossasoft/f-commerce-tiktok",
   "description": "TikTok Pixel and Events API, after the visitor accepts cookies.",

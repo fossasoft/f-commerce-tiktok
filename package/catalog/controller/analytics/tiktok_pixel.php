@@ -59,7 +59,10 @@ class TiktokPixel extends \Fcommerce\System\Engine\Controller {
 		// No visitor does this much, a script does
 		$count = (int)($this->session->data['tiktok_pixel_count'] ?? 0);
 
-		if ($valid && $count < 500) {
+		$ip = function_exists('fc_get_ip') ? fc_get_ip() : (string)($this->request->server['REMOTE_ADDR'] ?? '');
+
+		// A script without cookies starts a new visit every time, so the address counts too. Many people can share one.
+		if ($valid && $count < 500 && (!function_exists('fc_rate_limit') || fc_rate_limit($this->cache, 'tiktok_pixel.' . $ip, 600, 600))) {
 			$this->session->data['tiktok_pixel_count'] = $count + 1;
 
 			$items = [];
@@ -83,7 +86,7 @@ class TiktokPixel extends \Fcommerce\System\Engine\Controller {
 			}
 
 			$user = [
-				'ip'         => (string)($this->request->server['REMOTE_ADDR'] ?? ''),
+				'ip'         => $ip,
 				'user_agent' => html_entity_decode((string)($this->request->server['HTTP_USER_AGENT'] ?? ''), ENT_QUOTES, 'UTF-8'),
 				'cookies'    => array_map(static fn ($value): string => html_entity_decode((string)$value, ENT_QUOTES, 'UTF-8'), array_filter($this->request->cookie, 'is_string'))
 			];
