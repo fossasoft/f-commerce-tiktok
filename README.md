@@ -85,6 +85,7 @@ php fc extension install analytics tiktok_pixel
 ## Good to know
 
 - With the cookie notice on (System > Settings > Option), nothing loads and nothing is sent until the visitor accepts. **Without the notice it runs for everyone**, which is not allowed in the EU.
+- The visitor can say yes to marketing alone. **System > EU law** says which kind this extension is, for the pixel and for the events of the server.
 - **Product ID** must match the ids in your product feed, or ads cannot show the right products.
 - The server sends the hashed email and telephone of the order to TikTok, with the visitor's IP address and browser. Say so in your privacy policy.
 - The server reports a sale when its order gets a status, and sends it once.
